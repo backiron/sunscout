@@ -1,0 +1,14 @@
+# SunScout deployment to AWS Amplify Hosting (2026-12-09, Regina time)
+# Performed with the aws-amplify skill (v3, AWS Agent Toolkit, installed for Claude Code)
+# following references/gen2-hosting.md; no backend, so no IAM service role.
+
+$ npm ci && npm test            -> 8 test files, 53 tests passed
+$ npm run generate              -> .output/public (index.html, 200.html, 404.html, _nuxt/), ~414 KB
+$ aws amplify create-app --name sunscout --platform WEB --region ca-central-1
+  appId: d1y857cbtb75yz
+$ aws amplify create-branch --app-id d1y857cbtb75yz --branch-name main --stage PRODUCTION
+$ aws amplify create-deployment --app-id d1y857cbtb75yz --branch-name main   (jobId 1)
+  PUT .output/public zipped -> zipUploadUrl (HTTP 200)
+$ aws amplify start-deployment --app-id d1y857cbtb75yz --branch-name main --job-id 1
+$ aws amplify get-job ...       -> SUCCEED
+  live URL: https://main.d1y857cbtb75yz.amplifyapp.com
