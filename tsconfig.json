@@ -1,0 +1,1 @@
+{"compilerOptions":{"strict":true,"types":["vitest/globals"]},"extends":"./.nuxt/tsconfig.json","include":["lib","test","composables","components","pages","app.vue","nuxt.config.ts"]}

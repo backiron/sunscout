@@ -1,0 +1,311 @@
+{
+  "generatedAt": "2026-12-10T00:25:22.200Z",
+  "method": "NRCan HRDEM 1m DSM/DTM (COG)：以房源点为观测点，眼高=地面高程+1.5m；向南向三扇区每 5° 一条射线、每 2 米采样（10–150 米），仰角=atan((DSM-眼高)/距离)，每扇区取最大值。DSM-DTM>1m 记为有遮挡物（建筑或树木）。",
+  "crs": "EPSG:3979",
+  "resolutionM": 1,
+  "eyeHeightM": 1.5,
+  "radiusM": 150,
+  "minDistanceM": 10,
+  "rayStepDeg": 5,
+  "sampleStepM": 2,
+  "tiles": {
+    "calgary": {
+      "id": "3_3-mosaic-1m",
+      "datetime": "2025-11-01T12:00:00Z",
+      "dsmUrl": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-mosaic-1m/3_3-mosaic-1m-dsm.tif",
+      "dtmUrl": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-mosaic-1m/3_3-mosaic-1m-dtm.tif"
+    },
+    "saskatoon": {
+      "id": "4_3-mosaic-1m",
+      "datetime": "2025-11-01T12:00:00Z",
+      "dsmUrl": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-mosaic-1m/4_3-mosaic-1m-dsm.tif",
+      "dtmUrl": "https://canelevation-dem.s3.ca-central-1.amazonaws.com/hrdem-mosaic-1m/4_3-mosaic-1m-dtm.tif"
+    }
+  },
+  "acquisition": {
+    "calgary": {
+      "project": "NRCAN-Calgary_West_utm11_2020-1m / NRCAN-Calgary_East_utm12_2020-1m",
+      "year": 2020
+    },
+    "saskatoon": {
+      "project": "NRCAN-FHIMP_PICAI_SK_MultipleAreas_UTM13_2022-1m",
+      "year": 2022
+    }
+  },
+  "entries": [
+    {
+      "label": "121 Wolf Hollow Terrace SE（独立屋）",
+      "lat": 50.8725564,
+      "lng": -113.9983188,
+      "groundElevM": 994.1,
+      "angles": {
+        "southeast": 0.3,
+        "south": 0,
+        "southwest": 0
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 0.3,
+          "distanceM": 58,
+          "objectHeightM": 0.9,
+          "topElevM": 995.9
+        },
+        "south": null,
+        "southwest": null
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 10,
+        "maxObjectHeightM": 1.9
+      },
+      "city": "calgary"
+    },
+    {
+      "label": "39 Wolf Hollow Rise SE（Trico Bravo Lot 46）",
+      "lat": 50.8735301,
+      "lng": -113.9984626,
+      "groundElevM": 993.5,
+      "angles": {
+        "southeast": 0.2,
+        "south": 0.3,
+        "southwest": 0.5
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 0.2,
+          "distanceM": 100,
+          "objectHeightM": 0.5,
+          "topElevM": 995.3
+        },
+        "south": {
+          "angle": 0.3,
+          "distanceM": 84,
+          "objectHeightM": 0.9,
+          "topElevM": 995.4
+        },
+        "southwest": {
+          "angle": 0.5,
+          "distanceM": 80,
+          "objectHeightM": 1.1,
+          "topElevM": 995.6
+        }
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 5,
+        "maxObjectHeightM": 1.6
+      },
+      "city": "calgary"
+    },
+    {
+      "label": "335 Wolf River Drive SE（联排）",
+      "lat": 50.8764148,
+      "lng": -113.9978535,
+      "groundElevM": 994.8,
+      "angles": {
+        "southeast": 28.5,
+        "south": 25.4,
+        "southwest": 27.9
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 28.5,
+          "distanceM": 10,
+          "objectHeightM": 7.1,
+          "topElevM": 1001.8
+        },
+        "south": {
+          "angle": 25.4,
+          "distanceM": 14,
+          "objectHeightM": 8.4,
+          "topElevM": 1003
+        },
+        "southwest": {
+          "angle": 27.9,
+          "distanceM": 12,
+          "objectHeightM": 7.9,
+          "topElevM": 1002.7
+        }
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 621,
+        "maxObjectHeightM": 13.4
+      },
+      "city": "calgary"
+    },
+    {
+      "label": "702 Wolf Willow Boulevard SE（联排）",
+      "lat": 50.8755152,
+      "lng": -114.0038454,
+      "groundElevM": 997.2,
+      "angles": {
+        "southeast": 4.9,
+        "south": 3.9,
+        "southwest": 11.7
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 4.9,
+          "distanceM": 94,
+          "objectHeightM": 8.5,
+          "topElevM": 1006.7
+        },
+        "south": {
+          "angle": 3.9,
+          "distanceM": 14,
+          "objectHeightM": 2.1,
+          "topElevM": 999.7
+        },
+        "southwest": {
+          "angle": 11.7,
+          "distanceM": 34,
+          "objectHeightM": 8.4,
+          "topElevM": 1005.8
+        }
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 328,
+        "maxObjectHeightM": 9.6
+      },
+      "city": "calgary"
+    },
+    {
+      "label": "37 Yorkstone Gardens SW（Mattamy Yorkville Starling）",
+      "lat": 50.8705314,
+      "lng": -114.0765231,
+      "groundElevM": 1073.4,
+      "angles": {
+        "southeast": 0,
+        "south": 0,
+        "southwest": 0
+      },
+      "blockers": {
+        "southeast": null,
+        "south": null,
+        "southwest": null
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 0,
+        "maxObjectHeightM": 0.6
+      },
+      "city": "calgary"
+    },
+    {
+      "label": "Aspen Ridge（萨斯卡通新社区）",
+      "lat": 52.1784699,
+      "lng": -106.5449317,
+      "groundElevM": 505.4,
+      "angles": {
+        "southeast": 0.2,
+        "south": 0,
+        "southwest": 0.6
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 0.2,
+          "distanceM": 140,
+          "objectHeightM": 0.1,
+          "topElevM": 507.3
+        },
+        "south": null,
+        "southwest": {
+          "angle": 0.6,
+          "distanceM": 130,
+          "objectHeightM": 0.2,
+          "topElevM": 508.2
+        }
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 0,
+        "maxObjectHeightM": 0.8
+      },
+      "city": "saskatoon"
+    },
+    {
+      "label": "Evergreen Boulevard（萨斯卡通 Evergreen 社区）",
+      "lat": 52.1669573,
+      "lng": -106.5758699,
+      "groundElevM": 503.9,
+      "angles": {
+        "southeast": 20.5,
+        "south": 10.9,
+        "southwest": 9.6
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 20.5,
+          "distanceM": 20,
+          "objectHeightM": 8.2,
+          "topElevM": 512.9
+        },
+        "south": {
+          "angle": 10.9,
+          "distanceM": 36,
+          "objectHeightM": 7.4,
+          "topElevM": 512.3
+        },
+        "southwest": {
+          "angle": 9.6,
+          "distanceM": 42,
+          "objectHeightM": 7.7,
+          "topElevM": 512.4
+        }
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 847,
+        "maxObjectHeightM": 9.9
+      },
+      "city": "saskatoon"
+    },
+    {
+      "label": "Stonebridge Boulevard（萨斯卡通 Stonebridge 社区）",
+      "lat": 52.0840479,
+      "lng": -106.6428305,
+      "groundElevM": 503.7,
+      "angles": {
+        "southeast": 6.6,
+        "south": 8.5,
+        "southwest": 10.6
+      },
+      "blockers": {
+        "southeast": {
+          "angle": 6.6,
+          "distanceM": 24,
+          "objectHeightM": 4,
+          "topElevM": 508
+        },
+        "south": {
+          "angle": 8.5,
+          "distanceM": 36,
+          "objectHeightM": 6.1,
+          "topElevM": 510.6
+        },
+        "southwest": {
+          "angle": 10.6,
+          "distanceM": 30,
+          "objectHeightM": 6.3,
+          "topElevM": 510.8
+        }
+      },
+      "diagnostics": {
+        "samplesTotal": 1917,
+        "samplesValid": 1917,
+        "samplesWithObject": 508,
+        "maxObjectHeightM": 10.3
+      },
+      "city": "saskatoon"
+    }
+  ]
+}

@@ -1,0 +1,264 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-10T00:00:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 1357845407,
+  "center": {
+    "lat": 50.8744931,
+    "lon": -114.0000150
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357845408,
+  "center": {
+    "lat": 50.8745594,
+    "lon": -113.9996904
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357845409,
+  "center": {
+    "lat": 50.8746795,
+    "lon": -113.9991078
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357845410,
+  "center": {
+    "lat": 50.8747498,
+    "lon": -113.9987781
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357845411,
+  "center": {
+    "lat": 50.8748185,
+    "lon": -113.9984501
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357845412,
+  "center": {
+    "lat": 50.8748866,
+    "lon": -113.9981192
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357849541,
+  "center": {
+    "lat": 50.8743824,
+    "lon": -113.9976719
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357849542,
+  "center": {
+    "lat": 50.8742709,
+    "lon": -113.9982015
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357849543,
+  "center": {
+    "lat": 50.8741609,
+    "lon": -113.9987241
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357849544,
+  "center": {
+    "lat": 50.8740119,
+    "lon": -113.9994681
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357849545,
+  "center": {
+    "lat": 50.8739192,
+    "lon": -113.9998674
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1357849546,
+  "center": {
+    "lat": 50.8738412,
+    "lon": -114.0002732
+  },
+  "tags": {
+    "building": "terrace",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853734,
+  "center": {
+    "lat": 50.8741130,
+    "lon": -113.9981198
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853735,
+  "center": {
+    "lat": 50.8740041,
+    "lon": -113.9986436
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853736,
+  "center": {
+    "lat": 50.8738500,
+    "lon": -113.9993826
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853738,
+  "center": {
+    "lat": 50.8737659,
+    "lon": -113.9997870
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853740,
+  "center": {
+    "lat": 50.8736838,
+    "lon": -114.0001897
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853875,
+  "center": {
+    "lat": 50.8748984,
+    "lon": -113.9988545
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853877,
+  "center": {
+    "lat": 50.8748289,
+    "lon": -113.9991840
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1379853910,
+  "center": {
+    "lat": 50.8742242,
+    "lon": -113.9975905
+  },
+  "tags": {
+    "building": "garages",
+    "source": "City of Calgary Digital Aerial Survey building roof outlines"
+  }
+},
+{
+  "type": "way",
+  "id": 1467718530,
+  "center": {
+    "lat": 50.8727981,
+    "lon": -113.9970154
+  },
+  "tags": {
+    "building": "house",
+    "note": "To address Note 5104128 temporarily."
+  }
+}
+
+  ]
+}

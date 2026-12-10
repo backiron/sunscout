@@ -1,0 +1,18 @@
+# Amplify 部署配置（第二阶段：注册后启用）
+# 静态导出：npm run generate 产出 .output/public，直接托管在 Amplify Basic（$0）
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - npm ci
+    build:
+      commands:
+        - npm run generate
+  artifacts:
+    baseDirectory: .output/public
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - node_modules/**/*

@@ -1,0 +1,120 @@
+<!-- components/SunMap.vue — OpenStreetMap + Leaflet 免费瓦片，无需任何 key -->
+<template>
+  <div>
+    <div ref="mapEl" class="map" />
+    <p class="muted small" style="margin-top: 0.5rem">
+      点击地图可移动落点。橙色线为所选日期的太阳路径（每 30 分钟一个点）；
+      底图 © OpenStreetMap 贡献者。
+    </p>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue';
+import type { SunPathPoint } from '../lib/score';
+
+const props = defineProps<{
+  lat: number;
+  lng: number;
+  sunPath: SunPathPoint[];
+}>();
+
+const emit = defineEmits<{
+  (e: 'pick', lat: number, lng: number): void;
+}>();
+
+const mapEl = ref<HTMLDivElement | null>(null);
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let map: any = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let marker: any = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let pathLayer: any = null;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+let L: any = null;
+
+function pathLatLngs() {
+  if (!L) return [];
+  const R = 0.012; // 约 1.3 km 的示意半径（仅用于可视化方向）
+  return props.sunPath.map((p) => {
+    const az = (p.azimuth * Math.PI) / 180;
+    return L.latLng(
+      props.lat + Math.cos(az) * R,
+      props.lng + (Math.sin(az) * R) / Math.cos((props.lat * Math.PI) / 180),
+    );
+  });
+}
+
+function redrawPath() {
+  if (!map || !L) return;
+  if (pathLayer) {
+    map.removeLayer(pathLayer);
+    pathLayer = null;
+  }
+  const pts = pathLatLngs();
+  if (pts.length > 0) {
+    pathLayer = L.polyline(pts, { color: '#e8a13a', weight: 3 }).addTo(map);
+    props.sunPath.forEach((p, i) => {
+      L.circleMarker(pts[i], {
+        radius: 3,
+        color: p.altitude > 10 ? '#e8a13a' : '#7aa7c7',
+        fillColor: p.altitude > 10 ? '#e8a13a' : '#7aa7c7',
+        fillOpacity: 0.9,
+      }).addTo(pathLayer);
+    });
+  }
+}
+
+function moveMarker() {
+  if (!map || !L || !marker) return;
+  marker.setLatLng([props.lat, props.lng]);
+  map.panTo([props.lat, props.lng]);
+}
+
+onMounted(async () => {
+  const leaflet = await import('leaflet');
+  L = leaflet.default ?? leaflet;
+  if (!mapEl.value) return;
+  map = L.map(mapEl.value).setView([props.lat, props.lng], 15);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
+  const icon = L.icon({
+    iconUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon.png',
+    iconRetinaUrl:
+      'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png',
+    shadowUrl: 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-shadow.png',
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+    shadowSize: [41, 41],
+  });
+  marker = L.marker([props.lat, props.lng], { icon }).addTo(map);
+  map.on('click', (e: { latlng: { lat: number; lng: number } }) => {
+    emit('pick', e.latlng.lat, e.latlng.lng);
+  });
+  redrawPath();
+});
+
+watch(() => [props.lat, props.lng], moveMarker);
+watch(() => props.sunPath, redrawPath);
+
+onBeforeUnmount(() => {
+  if (map) {
+    map.remove();
+    map = null;
+  }
+});
+</script>
+
+<style scoped>
+.map {
+  height: 380px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+</style>

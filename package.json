@@ -1,0 +1,28 @@
+{
+  "name": "sunscout",
+  "version": "1.0.0",
+  "description": "SunScout — 冬季日照找房评分（AWS Amplify Your Ideas 参赛作品）",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "prepare": "nuxt prepare",
+    "test": "vitest run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "leaflet": "^1.9.4",
+    "nuxt": "^3.21.11"
+  },
+  "devDependencies": {
+    "@types/leaflet": "^1.9.23",
+    "geotiff": "^3.0.5",
+    "proj4": "^2.23.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
