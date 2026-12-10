@@ -37,7 +37,11 @@ let L: any = null;
 
 function pathLatLngs() {
   if (!L) return [];
-  const R = 0.012; // 约 1.3 km 的示意半径（仅用于可视化方向）
+  // Schematic radius only (shows direction, not a real feature): ~450 m so
+  // the whole winter arc fits inside the default zoom-15 view. At 0.012
+  // (~1.3 km) the southern arc fell outside the viewport and Leaflet
+  // clipped every path segment to M0 0.
+  const R = 0.004;
   return props.sunPath.map((p) => {
     const az = (p.azimuth * Math.PI) / 180;
     return L.latLng(
@@ -104,12 +108,24 @@ onMounted(async () => {
     emit('pick', e.latlng.lat, e.latlng.lng);
   });
   redrawPath();
+  // The container can still be settling when the map is created (layout
+  // shift after mount), leaving Leaflet with a stale size and a grey
+  // un-tiled strip. Re-measure once layout has settled.
+  requestAnimationFrame(() => map.invalidateSize());
+  setTimeout(() => map.invalidateSize(), 300);
 });
+
+function onResize() {
+  if (map) map.invalidateSize();
+}
+
+window.addEventListener('resize', onResize);
 
 watch(() => [props.lat, props.lng], moveMarker);
 watch(() => props.sunPath, redrawPath);
 
 onBeforeUnmount(() => {
+  window.removeEventListener('resize', onResize);
   if (map) {
     map.remove();
     map = null;
