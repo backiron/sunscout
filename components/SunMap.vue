@@ -3,8 +3,9 @@
   <div>
     <div ref="mapEl" class="map" />
     <p class="muted small" style="margin-top: 0.5rem">
-      点击地图可移动落点。橙色线为所选日期的太阳路径（每 30 分钟一个点）；
-      底图 © OpenStreetMap 贡献者。
+      Click the map to move the pin. The orange line is the sun path for the
+      selected date (one point every 30 minutes); basemap © OpenStreetMap
+      contributors.
     </p>
   </div>
 </template>
@@ -54,15 +55,21 @@ function redrawPath() {
   }
   const pts = pathLatLngs();
   if (pts.length > 0) {
-    pathLayer = L.polyline(pts, { color: '#e8a13a', weight: 3 }).addTo(map);
+    // A polyline cannot contain child layers (it has no addLayer), so the
+    // line and its dots live in a LayerGroup; adding a marker to the
+    // polyline itself throws "addLayer is not a function".
+    const layers = [L.polyline(pts, { color: '#e8a13a', weight: 3 })];
     props.sunPath.forEach((p, i) => {
-      L.circleMarker(pts[i], {
-        radius: 3,
-        color: p.altitude > 10 ? '#e8a13a' : '#7aa7c7',
-        fillColor: p.altitude > 10 ? '#e8a13a' : '#7aa7c7',
-        fillOpacity: 0.9,
-      }).addTo(pathLayer);
+      layers.push(
+        L.circleMarker(pts[i], {
+          radius: 3,
+          color: p.altitude > 10 ? '#e8a13a' : '#7aa7c7',
+          fillColor: p.altitude > 10 ? '#e8a13a' : '#7aa7c7',
+          fillOpacity: 0.9,
+        }),
+      );
     });
+    pathLayer = L.layerGroup(layers).addTo(map);
   }
 }
 
