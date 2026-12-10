@@ -1,8 +1,8 @@
 <!-- components/MonthlyChart.vue — 11 月–3 月逐月日照曲线（手绘 SVG，无图表依赖） -->
 <template>
   <div class="card">
-    <h2 style="margin-top: 0">逐月日照曲线（11 月–3 月）</h2>
-    <svg viewBox="0 0 560 230" style="width: 100%; height: auto" role="img" aria-label="逐月白昼时长与正午太阳高度角">
+    <h2 style="margin-top: 0">Monthly sunshine curve (Nov–Mar)</h2>
+    <svg viewBox="0 0 560 230" style="width: 100%; height: auto" role="img" aria-label="Monthly daylight hours and noon sun altitude">
       <!-- 网格线 -->
       <g v-for="h in [0, 4, 8, 12, 16]" :key="h">
         <line :x1="40" :x2="540" :y1="yForHours(h)" :y2="yForHours(h)" stroke="#eef2f5" />
@@ -39,8 +39,8 @@
       </g>
     </svg>
     <p class="muted small">
-      <span style="color: #e8a13a">■</span> 平均白昼时长（小时）&nbsp;
-      <span style="color: #1d6fb8">●</span> 平均正午太阳高度角（度）
+      <span style="color: #e8a13a">■</span> Average daylight (hours)&nbsp;
+      <span style="color: #1d6fb8">●</span> Average noon sun altitude (degrees)
     </p>
   </div>
 </template>

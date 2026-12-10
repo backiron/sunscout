@@ -55,8 +55,8 @@ describe('explainScore', () => {
     );
     expect(explanations).toHaveLength(4);
     const text = explanations.map((e) => e.text).join(' ');
-    expect(text).toContain('白昼');
-    expect(text).toContain('遮挡');
-    expect(text).toContain('车道朝北');
+    expect(text).toContain('daylight');
+    expect(text).toContain('shading');
+    expect(text).toContain('North-facing driveway');
   });
 });

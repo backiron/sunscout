@@ -4,10 +4,10 @@
 export type ObstructionLevel = 'none' | 'low' | 'medium' | 'high';
 
 export const OBSTRUCTION_LABELS: Record<ObstructionLevel, string> = {
-  none: '无遮挡',
-  low: '轻微遮挡',
-  medium: '中度遮挡',
-  high: '严重遮挡',
+  none: 'No shading',
+  low: 'Light shading',
+  medium: 'Moderate shading',
+  high: 'Heavy shading',
 };
 
 /** 遮挡程度对应的南向地平线遮挡角（度）——估算默认值 */
@@ -22,14 +22,14 @@ export const OBSTRUCTION_ANGLES: Record<ObstructionLevel, number> = {
 export type DrivewayOrientation = 'N' | 'NE' | 'E' | 'SE' | 'S' | 'SW' | 'W' | 'NW';
 
 export const DRIVEWAY_LABELS: Record<DrivewayOrientation, string> = {
-  N: '朝北',
-  NE: '朝东北',
-  E: '朝东',
-  SE: '朝东南',
-  S: '朝南',
-  SW: '朝西南',
-  W: '朝西',
-  NW: '朝西北',
+  N: 'North-facing',
+  NE: 'Northeast-facing',
+  E: 'East-facing',
+  SE: 'Southeast-facing',
+  S: 'South-facing',
+  SW: 'Southwest-facing',
+  W: 'West-facing',
+  NW: 'Northwest-facing',
 };
 
 export interface OsmCoverage {
@@ -127,7 +127,7 @@ export interface ScoreResult {
   /** 冬季日照总分 0–100 */
   total: number;
   /** 档位 */
-  grade: '优秀' | '良好' | '一般' | '较差';
+  grade: 'Excellent' | 'Good' | 'Fair' | 'Poor';
   components: {
     daylight: ScoreComponent;
     south: ScoreComponent;

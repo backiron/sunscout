@@ -77,8 +77,8 @@ describe('monthlyCurve', () => {
   it('11 月–3 月共 5 个点，白昼时长先降后升', () => {
     const curve = monthlyCurve(51.0447, -114.0719, 2027);
     expect(curve).toHaveLength(5);
-    expect(curve[0].label).toBe('11月');
-    expect(curve[4].label).toBe('3月');
+    expect(curve[0].label).toBe('Nov');
+    expect(curve[4].label).toBe('Mar');
     // 12 月最短，3 月最长
     expect(curve[1].daylightHours).toBeLessThan(curve[0].daylightHours);
     expect(curve[4].daylightHours).toBeGreaterThan(curve[3].daylightHours);

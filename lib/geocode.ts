@@ -59,9 +59,9 @@ function qualityFor(addressType?: string): GeocodeQuality {
 }
 
 export const QUALITY_LABELS: Record<GeocodeQuality, string> = {
-  house: '门牌号级',
-  street: '街道级（位置为街道附近）',
-  area: '社区级（大致位置）',
+  house: 'Street-number level',
+  street: 'Street level (near the street)',
+  area: 'Community level (approximate location)',
 };
 
 export function buildSearchUrl(query: string): string {

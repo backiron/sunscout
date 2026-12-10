@@ -82,10 +82,10 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
 
     const byLabel = new Map(rows.map((r) => [r.sample.label, r.score.total]));
     const yorkville = byLabel.get(
-      '37 Yorkstone Gardens SW（Mattamy Yorkville Starling）',
+      '37 Yorkstone Gardens SW (Mattamy Yorkville Starling)',
     )!;
-    const wolfTerrace = byLabel.get('121 Wolf Hollow Terrace SE（独立屋）')!;
-    const wolfRiver = byLabel.get('335 Wolf River Drive SE（联排）')!;
+    const wolfTerrace = byLabel.get('121 Wolf Hollow Terrace SE (detached)')!;
+    const wolfRiver = byLabel.get('335 Wolf River Drive SE (townhouse)')!;
     // 朝南+低遮挡的 Yorkville 应为最高；朝东+中度遮挡的 Wolf River 应为最低
     expect(yorkville).toBeGreaterThanOrEqual(wolfTerrace);
     expect(yorkville).toBeGreaterThanOrEqual(wolfRiver);
@@ -93,12 +93,12 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
 
     // 萨斯卡通三条：朝南+低遮挡的 Aspen Ridge 应为最高，
     // 朝北+严重遮挡的 Stonebridge 应为最低，Evergreen 居中
-    const aspenRidge = byLabel.get('Aspen Ridge（萨斯卡通新社区）')!;
+    const aspenRidge = byLabel.get('Aspen Ridge (Saskatoon new community)')!;
     const evergreen = byLabel.get(
-      'Evergreen Boulevard（萨斯卡通 Evergreen 社区）',
+      'Evergreen Boulevard (Saskatoon Evergreen)',
     )!;
     const stonebridge = byLabel.get(
-      'Stonebridge Boulevard（萨斯卡通 Stonebridge 社区）',
+      'Stonebridge Boulevard (Saskatoon Stonebridge)',
     )!;
     expect(aspenRidge).toBeGreaterThanOrEqual(evergreen);
     expect(evergreen).toBeGreaterThanOrEqual(stonebridge);
@@ -151,7 +151,7 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
 
     // 335 Wolf River：激光雷达在 2020 年就量到南向 25–28° 的高遮挡
     // （10–14 米外 7–8 米高的建筑/树木），遮挡分应大幅下降。
-    const river = byLabel.get('335 Wolf River Drive SE（联排）')!;
+    const river = byLabel.get('335 Wolf River Drive SE (townhouse)')!;
     expect(
       river.before.components.shading.value -
         river.after.components.shading.value,
@@ -160,7 +160,7 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
 
     // 702 Wolf Willow：激光雷达找到西南 11.7° 的遮挡（2020 年的树/建筑），
     // 只是小幅修正，遮挡分变化不超过 10 分。
-    const willow = byLabel.get('702 Wolf Willow Boulevard SE（联排）')!;
+    const willow = byLabel.get('702 Wolf Willow Boulevard SE (townhouse)')!;
     expect(
       Math.abs(
         willow.after.components.shading.value -
@@ -171,9 +171,9 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
     // 121 / 39 / 37：激光雷达是 2020 年的，采的时候还是空地，
     // “没看到”不能当作“无遮挡”，应正确地退回 OSM/程度估算——分数不变。
     for (const label of [
-      '121 Wolf Hollow Terrace SE（独立屋）',
-      '39 Wolf Hollow Rise SE（Trico Bravo Lot 46）',
-      '37 Yorkstone Gardens SW（Mattamy Yorkville Starling）',
+      '121 Wolf Hollow Terrace SE (detached)',
+      '39 Wolf Hollow Rise SE (Trico Bravo Lot 46)',
+      '37 Yorkstone Gardens SW (Mattamy Yorkville Starling)',
     ]) {
       const r = byLabel.get(label)!;
       expect(r.after.components.shading.value).toBe(
@@ -219,7 +219,7 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
     // Stonebridge：程度假设“严重”（24°/扇区）高估了遮挡；激光雷达 2022 年
     // 实测南向只有 6.6–10.6°，遮挡分应大幅上升，总分随之上升。
     const stone = byLabel.get(
-      'Stonebridge Boulevard（萨斯卡通 Stonebridge 社区）',
+      'Stonebridge Boulevard (Saskatoon Stonebridge)',
     )!;
     expect(
       stone.after.components.shading.value -
@@ -230,7 +230,7 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
     // Evergreen：激光雷达实测东南 20.5° / 正南 10.9° / 西南 9.6°，
     // 三扇区平均与“中度”假设（14°）接近，只是小幅修正。
     const ever = byLabel.get(
-      'Evergreen Boulevard（萨斯卡通 Evergreen 社区）',
+      'Evergreen Boulevard (Saskatoon Evergreen)',
     )!;
     expect(
       Math.abs(
@@ -243,7 +243,7 @@ describe('卡尔加里 + 萨斯卡通真实房源实测', () => {
     // Aspen Ridge：2022 年激光雷达采时还是空地（最高物 0.8 米、
     // 0 个有遮挡物采样），“没看到”不能当作“无遮挡”，应正确地退回
     // 程度估算——分数不变。
-    const aspen = byLabel.get('Aspen Ridge（萨斯卡通新社区）')!;
+    const aspen = byLabel.get('Aspen Ridge (Saskatoon new community)')!;
     expect(aspen.after.components.shading.value).toBe(
       aspen.before.components.shading.value,
     );

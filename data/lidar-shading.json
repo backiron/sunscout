@@ -34,7 +34,7 @@
   },
   "entries": [
     {
-      "label": "121 Wolf Hollow Terrace SE（独立屋）",
+      "label": "121 Wolf Hollow Terrace SE (detached)",
       "lat": 50.8725564,
       "lng": -113.9983188,
       "groundElevM": 994.1,
@@ -62,7 +62,7 @@
       "city": "calgary"
     },
     {
-      "label": "39 Wolf Hollow Rise SE（Trico Bravo Lot 46）",
+      "label": "39 Wolf Hollow Rise SE (Trico Bravo Lot 46)",
       "lat": 50.8735301,
       "lng": -113.9984626,
       "groundElevM": 993.5,
@@ -100,7 +100,7 @@
       "city": "calgary"
     },
     {
-      "label": "335 Wolf River Drive SE（联排）",
+      "label": "335 Wolf River Drive SE (townhouse)",
       "lat": 50.8764148,
       "lng": -113.9978535,
       "groundElevM": 994.8,
@@ -138,7 +138,7 @@
       "city": "calgary"
     },
     {
-      "label": "702 Wolf Willow Boulevard SE（联排）",
+      "label": "702 Wolf Willow Boulevard SE (townhouse)",
       "lat": 50.8755152,
       "lng": -114.0038454,
       "groundElevM": 997.2,
@@ -176,7 +176,7 @@
       "city": "calgary"
     },
     {
-      "label": "37 Yorkstone Gardens SW（Mattamy Yorkville Starling）",
+      "label": "37 Yorkstone Gardens SW (Mattamy Yorkville Starling)",
       "lat": 50.8705314,
       "lng": -114.0765231,
       "groundElevM": 1073.4,
@@ -199,7 +199,7 @@
       "city": "calgary"
     },
     {
-      "label": "Aspen Ridge（萨斯卡通新社区）",
+      "label": "Aspen Ridge (Saskatoon new community)",
       "lat": 52.1784699,
       "lng": -106.5449317,
       "groundElevM": 505.4,
@@ -232,7 +232,7 @@
       "city": "saskatoon"
     },
     {
-      "label": "Evergreen Boulevard（萨斯卡通 Evergreen 社区）",
+      "label": "Evergreen Boulevard (Saskatoon Evergreen)",
       "lat": 52.1669573,
       "lng": -106.5758699,
       "groundElevM": 503.9,
@@ -270,7 +270,7 @@
       "city": "saskatoon"
     },
     {
-      "label": "Stonebridge Boulevard（萨斯卡通 Stonebridge 社区）",
+      "label": "Stonebridge Boulevard (Saskatoon Stonebridge)",
       "lat": 52.0840479,
       "lng": -106.6428305,
       "groundElevM": 503.7,

@@ -21,11 +21,11 @@ export interface Preset {
 }
 
 export const PRESETS: Preset[] = [
-  { label: '卡尔加里', lat: 51.0447, lng: -114.0719 },
-  { label: '萨斯卡通', lat: 52.1332, lng: -106.67 },
-  { label: '埃德蒙顿', lat: 53.5461, lng: -113.4938 },
-  { label: '温哥华', lat: 49.2827, lng: -123.1207 },
-  { label: '多伦多', lat: 43.6532, lng: -79.3832 },
+  { label: 'Calgary', lat: 51.0447, lng: -114.0719 },
+  { label: 'Saskatoon', lat: 52.1332, lng: -106.67 },
+  { label: 'Edmonton', lat: 53.5461, lng: -113.4938 },
+  { label: 'Vancouver', lat: 49.2827, lng: -123.1207 },
+  { label: 'Toronto', lat: 43.6532, lng: -79.3832 },
 ];
 
 export const WINTER_YEAR = 2027; // 2026 年 12 月 – 2027 年 2 月的冬季
@@ -42,7 +42,7 @@ function loadListings(): Listing[] {
 }
 
 export function useSunscout() {
-  const label = ref('卡尔加里 · 示例房源');
+  const label = ref('Calgary · Sample listing');
   const lat = ref(51.0447);
   const lng = ref(-114.0719);
   const obstruction = ref<ObstructionLevel>('none');
@@ -62,12 +62,12 @@ export function useSunscout() {
     const q = addressQuery.value.trim();
     if (!q) return;
     geocodeStatus.value = 'loading';
-    geocodeMessage.value = '正在查找地址…';
+    geocodeMessage.value = 'Looking up address…';
     try {
       const result = await geocodeAddress(q);
       if (!result) {
         geocodeStatus.value = 'not-found';
-        geocodeMessage.value = '没找到这个地址。试试只写街道名 + 城市，或加上邮编。';
+        geocodeMessage.value = 'Address not found. Try just the street name + city, or add the postal code.';
         return;
       }
       lat.value = Number(result.lat.toFixed(5));
@@ -75,15 +75,15 @@ export function useSunscout() {
       label.value = result.displayName.split(',').slice(0, 2).join(',');
       geocodeStatus.value = 'found';
       geocodeMessage.value =
-        `已定位：${QUALITY_LABELS[result.quality]}` +
+        `Located: ${QUALITY_LABELS[result.quality]}` +
         (result.quality === 'house'
-          ? '。'
+          ? '.'
           : result.quality === 'street'
-            ? '——新社区门牌号常不在地图里，位置为街道附近，仅供参考。'
-            : '——该街道暂不在地图里，位置为社区中心附近，仅供参考。');
+            ? ' — street numbers in new communities are often missing from the map; this is a street-level location, for reference only.'
+            : ' — this street is not on the map yet; this is a community-centre location, for reference only.');
     } catch {
       geocodeStatus.value = 'error';
-      geocodeMessage.value = '查找失败（网络问题），请稍后重试。';
+      geocodeMessage.value = 'Lookup failed (network problem). Please try again later.';
     }
   }
 
@@ -95,12 +95,12 @@ export function useSunscout() {
 
   async function applyOsmShading() {
     osmStatus.value = 'loading';
-    osmMessage.value = '正在查周围建筑数据（Overpass）…';
+    osmMessage.value = 'Fetching nearby building data (Overpass)…';
     try {
       const est = await estimateOsmShading(lat.value, lng.value);
       if (!est) {
         osmStatus.value = 'error';
-        osmMessage.value = '查询失败（网络问题），请稍后重试；已保留原来的遮挡设置。';
+        osmMessage.value = 'Lookup failed (network problem). Please try again later; your previous shading settings are unchanged.';
         return;
       }
       osmAngles.value = { ...est.angles };
@@ -108,13 +108,13 @@ export function useSunscout() {
       osmStatus.value = 'done';
       const c = est.coverage;
       osmMessage.value =
-        `OSM 估算完成：半径 ${c.radiusM} 米内 ${c.fetched} 栋建筑，南向 ${c.considered} 栋参与估算` +
-        `（${c.withHeight} 栋有高度、${c.withLevels} 栋有层数、${c.assumed} 栋按 2 层默认）` +
-        `——东南 ${est.angles.southeast.toFixed(1)}° / 正南 ${est.angles.south.toFixed(1)}° / 西南 ${est.angles.southwest.toFixed(1)}°。` +
-        '树木不在数据里，如有大树遮挡请再填实测角。';
+        `OSM estimate done: ${c.fetched} buildings within ${c.radiusM} m, ${c.considered} to the south used in the estimate` +
+        ` (${c.withHeight} with height, ${c.withLevels} with floor count, ${c.assumed} assumed 2 storeys)` +
+        ` — SE ${est.angles.southeast.toFixed(1)}° / S ${est.angles.south.toFixed(1)}° / SW ${est.angles.southwest.toFixed(1)}°.` +
+        ' Trees are not in the data; if large trees block the sun, enter measured angles.';
     } catch {
       osmStatus.value = 'error';
-      osmMessage.value = '查询失败（网络问题），请稍后重试；已保留原来的遮挡设置。';
+      osmMessage.value = 'Lookup failed (network problem). Please try again later; your previous shading settings are unchanged.';
     }
   }
 
@@ -188,7 +188,7 @@ export function useSunscout() {
   });
 
   function applyPreset(p: Preset) {
-    label.value = `${p.label} · 示例房源`;
+    label.value = `${p.label} · Sample listing`;
     lat.value = p.lat;
     lng.value = p.lng;
   }
@@ -196,7 +196,7 @@ export function useSunscout() {
   function pickFromMap(pickedLat: number, pickedLng: number) {
     lat.value = Number(pickedLat.toFixed(5));
     lng.value = Number(pickedLng.toFixed(5));
-    label.value = `地图落点 ${lat.value}, ${lng.value}`;
+    label.value = `Map pin ${lat.value}, ${lng.value}`;
   }
 
   function addListing() {
@@ -217,7 +217,7 @@ export function useSunscout() {
     listings.value = listings.value.filter((l) => l.id !== id);
   }
 
-  /** 把 5 套卡尔加里实测样本房源加入对比表（已按样本数据打分）。 */
+  /** 把 8 套实测样本房源（5 套卡尔加里 + 3 套萨斯卡通）加入对比表（已按样本数据打分）。 */
   function loadSamples() {
     const now = Date.now();
     const samples: Listing[] = SAMPLE_LISTINGS.map((s, i) => {

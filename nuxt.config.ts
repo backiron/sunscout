@@ -14,14 +14,14 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      title: 'SunScout — 冬季日照找房评分',
+      title: 'SunScout — Winter Sun Score for Home Hunting',
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         {
           name: 'description',
           content:
-            '给加拿大冬季城市买房人用的日照评分工具：输入地址，算冬季日照评分、遮挡、车道结冰风险，分月日照曲线，多房源对比。',
+            'A sun score tool for home buyers in Canadian winter cities: enter an address to get a winter sun score, shading, driveway ice risk, a monthly sunshine curve, and multi-listing comparison.',
         },
       ],
     },

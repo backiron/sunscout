@@ -1,10 +1,11 @@
 <!-- components/AiQaPanel.vue — AI 问答区：仅界面占位，未接入任何 LLM API -->
 <template>
   <div class="card">
-    <h2 style="margin-top: 0">AI 问答 <span class="tag">即将推出</span></h2>
+    <h2 style="margin-top: 0">AI Q&amp;A <span class="tag">Coming soon</span></h2>
     <p class="muted">
-      问这套房子的冬天：比如“一月早上的车道会结冰吗？”“客厅几点能晒到太阳？”
-      回答会结合本页算出的日照数据。
+      Ask about this home's winter — for example, "Will the driveway ice over
+      on a January morning?" or "When does the living room get sun?"
+      Answers will use the sun data calculated on this page.
     </p>
     <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem">
       <button
@@ -19,12 +20,12 @@
       v-model="question"
       rows="3"
       style="width: 100%"
-      placeholder="输入你的问题……"
+      placeholder="Type your question…"
     />
     <div style="margin-top: 0.75rem; display: flex; gap: 0.75rem; align-items: center">
-      <button class="primary" disabled>提问（未接入）</button>
+      <button class="primary" disabled>Ask (not connected yet)</button>
       <span class="muted small">
-        尚未接入：需要 LLM API key，部署时在服务端配置；本页不收集、不发送任何内容。
+        Not connected yet: it needs an LLM API key, configured server-side at deploy time. This page collects and sends nothing.
       </span>
     </div>
   </div>
@@ -35,8 +36,8 @@ import { ref } from 'vue';
 
 const question = ref('');
 const examples = [
-  '一月早上的车道会结冰吗？',
-  '这房冬天客厅几点能晒到太阳？',
-  '12 月哪几天日照最短？',
+  'Will the driveway ice over on a January morning?',
+  'When does the living room get winter sun?',
+  'Which December days have the shortest daylight?',
 ];
 </script>

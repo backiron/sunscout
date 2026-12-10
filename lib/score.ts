@@ -149,10 +149,10 @@ export function shadingScore(input: LocationInput): number {
 }
 
 export function gradeFor(total: number): ScoreResult['grade'] {
-  if (total >= 80) return '优秀';
-  if (total >= 60) return '良好';
-  if (total >= 40) return '一般';
-  return '较差';
+  if (total >= 80) return 'Excellent';
+  if (total >= 60) return 'Good';
+  if (total >= 40) return 'Fair';
+  return 'Poor';
 }
 
 /** 冬季日照总分 v1。year：冬季所属年份（12 月用 year-1，1–2 月用 year）。 */
@@ -188,28 +188,28 @@ export function scoreLocation(
     if ((src === 'lidar' || src === 'combined') && input.lidarCoverage) {
       const lc = input.lidarCoverage;
       estimatedFlags.push(
-        `遮挡角按激光雷达实测（NRCan HRDEM 1 米 DSM/DTM，${lc.acquisitionYear} 年采集，半径 ${lc.radiusM} 米内 ${lc.samplesWithObject}/${lc.samplesTotal} 个采样点有遮挡物，最高 ${lc.maxObjectHeightM} 米；含树木）${src === 'combined' ? '，与 OSM 各扇区取最大值' : ''}`,
+        `Shading angles from lidar measurements (NRCan HRDEM 1 m DSM/DTM, surveyed ${lc.acquisitionYear}, ${lc.samplesWithObject}/${lc.samplesTotal} sample points within ${lc.radiusM} m have an obstruction, tallest ${lc.maxObjectHeightM} m; includes trees)${src === 'combined' ? ', per-sector maximum with OSM' : ''}`,
       );
     }
     if ((src === 'osm' || src === 'combined') && input.osmCoverage) {
       const c = input.osmCoverage;
       estimatedFlags.push(
-        `遮挡角按 OSM 建筑数据估算（半径 ${c.radiusM} 米内 ${c.fetched} 栋建筑，南向 ${c.considered} 栋参与估算：${c.withHeight} 栋有高度、${c.withLevels} 栋有层数、${c.assumed} 栋按 2 层默认；树木不在数据里）`,
+        `Shading angles estimated from OSM building data (${c.fetched} buildings within ${c.radiusM} m, ${c.considered} to the south used in the estimate: ${c.withHeight} with height, ${c.withLevels} with floor count, ${c.assumed} assumed 2 storeys; trees are not in the data)`,
       );
     }
     if (src === 'level') {
-      estimatedFlags.push('遮挡程度为用户自报估算，未实测');
+      estimatedFlags.push('Shading level is a self-reported estimate, not measured');
     }
     // 激光雷达在附近，但没看到够高的遮挡物：不能当作“无遮挡”——
     // 数据可能比房屋还老，已退回 OSM/程度估算，这里只作说明。
     const lc = input.lidarCoverage;
     if (lc && !lc.usable && src !== 'lidar' && src !== 'combined') {
       estimatedFlags.push(
-        `激光雷达（${lc.acquisitionYear} 年采集）在此处未见高于 3 米的遮挡物；若房屋建于 ${lc.acquisitionYear} 年之后，该数据可能滞后，已按 ${src === 'osm' ? 'OSM' : '程度'}估算，未把“没看到”当成“无遮挡”`,
+        `Lidar (surveyed ${lc.acquisitionYear}) saw no obstruction taller than 3 m here; if the house was built after ${lc.acquisitionYear}, this data may be out of date, so the estimate uses ${src === 'osm' ? 'OSM' : 'the level'} instead — "not seen" was not treated as "no shading"`,
       );
     }
   }
-  estimatedFlags.push('车道结冰风险为朝向代理指标，非实测');
+  estimatedFlags.push('Driveway ice risk is an orientation proxy, not measured');
 
   return {
     total,
@@ -218,13 +218,13 @@ export function scoreLocation(
       daylight: {
         value: Math.round(daylight),
         weight: 0.4,
-        note: `12–2 月平均白昼 ${avgDaylightHours.toFixed(1)} 小时`,
+        note: `Dec–Feb average daylight ${avgDaylightHours.toFixed(1)} hours`,
         estimated: false,
       },
       south: {
         value: Math.round(south),
         weight: 0.3,
-        note: '冬季有效日照中处于南向天空的加权占比',
+        note: 'Weighted share of effective winter daylight with the sun in the southern sky',
         estimated: !measured,
       },
       shading: {
@@ -232,20 +232,20 @@ export function scoreLocation(
         weight: 0.2,
         note:
           src === 'measured'
-            ? '按实测南向遮挡角计算'
+            ? 'Calculated from measured southern shading angles'
             : src === 'lidar'
-              ? '按激光雷达实测遮挡角计算'
+              ? 'Calculated from lidar-measured shading angles'
               : src === 'combined'
-                ? '按激光雷达与 OSM 各扇区最大值计算'
+                ? 'Calculated from the per-sector maximum of lidar and OSM'
                 : src === 'osm'
-                  ? '按 OSM 建筑数据估算'
-                  : '按自报遮挡程度估算',
+                  ? 'Estimated from OSM building data'
+                  : 'Estimated from self-reported shading level',
         estimated: !measured,
       },
       driveway: {
         value: driveway,
         weight: 0.1,
-        note: '车道朝向的冬季受日照代理指标',
+        note: 'Orientation proxy for winter sun on the driveway',
         estimated: true,
       },
     },
@@ -272,7 +272,7 @@ export function whatIfImprovements(
 ): WhatIfOption[] {
   const variants: Array<{ change: string; variant: LocationInput }> = [
     {
-      change: '南向无遮挡',
+      change: 'No southern shading',
       variant: {
         ...input,
         obstruction: 'none',
@@ -284,11 +284,11 @@ export function whatIfImprovements(
       },
     },
     {
-      change: '车道朝南',
+      change: 'South-facing driveway',
       variant: { ...input, driveway: 'S' },
     },
     {
-      change: '南向无遮挡 + 车道朝南',
+      change: 'No southern shading + south-facing driveway',
       variant: {
         ...input,
         obstruction: 'none',
@@ -311,14 +311,14 @@ export function whatIfImprovements(
 }
 
 const DRIVEWAY_EXPLAIN: Record<DrivewayOrientation, string> = {
-  S: '车道朝南，冬天晒得到太阳，积雪结冰化得快。',
-  SE: '车道朝东南，早上能晒到太阳，化冰较快。',
-  SW: '车道朝西南，下午能晒到太阳，化冰较快。',
-  E: '车道朝东，只有早上晒得到太阳，下午就晒不到了。',
-  W: '车道朝西，只有下午晒得到太阳，早上化冰慢。',
-  NE: '车道朝东北，冬天大部分时间晒不到太阳。',
-  NW: '车道朝西北，冬天大部分时间晒不到太阳。',
-  N: '车道朝北，冬天几乎晒不到太阳，积雪结冰化得最慢。',
+  S: 'South-facing driveway — gets winter sun, snow and ice melt fast.',
+  SE: 'Southeast-facing driveway — catches morning sun, ice melts fairly fast.',
+  SW: 'Southwest-facing driveway — catches afternoon sun, ice melts fairly fast.',
+  E: 'East-facing driveway — morning sun only, none in the afternoon.',
+  W: 'West-facing driveway — afternoon sun only, slow to thaw in the morning.',
+  NE: 'Northeast-facing driveway — gets almost no sun in winter.',
+  NW: 'Northwest-facing driveway — gets almost no sun in winter.',
+  N: 'North-facing driveway — gets almost no winter sun; snow and ice melt slowest.',
 };
 
 /** 每项分数“为什么是这个数”——给用户的白话解释。 */
@@ -330,25 +330,25 @@ export function explainScore(
   const src = obstructionSource(input);
   const shadingText =
     src === 'measured'
-      ? `实测南向平均遮挡角 ${avgAngle.toFixed(1)}°（冬季太阳正午高度约 ${result.avgWinterNoonAltitude.toFixed(0)}°，遮挡角越大，挡掉的阳光越多）。`
+      ? `Measured average southern shading angle ${avgAngle.toFixed(1)}° (winter sun peaks around ${result.avgWinterNoonAltitude.toFixed(0)}° at noon; the higher the angle, the more sun is blocked).`
       : src === 'lidar'
-        ? `激光雷达实测南向平均遮挡角 ${avgAngle.toFixed(1)}°（${input.lidarCoverage?.acquisitionYear ?? ''} 年采集，含树木；晚于该年建成的房屋不在数据里）。`
+        ? `Lidar-measured average southern shading angle ${avgAngle.toFixed(1)}° (surveyed ${input.lidarCoverage?.acquisitionYear ?? ''}, includes trees; homes built after that year are not in the data).`
         : src === 'combined'
-          ? `激光雷达与 OSM 各扇区取最大值，南向平均遮挡角 ${avgAngle.toFixed(1)}°（激光雷达 ${input.lidarCoverage?.acquisitionYear ?? ''} 年采集，含树木）。`
+          ? `Lidar and OSM take the per-sector maximum; average southern shading angle ${avgAngle.toFixed(1)}° (lidar surveyed ${input.lidarCoverage?.acquisitionYear ?? ''}, includes trees).`
           : src === 'osm'
-            ? `OSM 建筑数据估算南向平均遮挡角 ${avgAngle.toFixed(1)}°（估算值，树木不在数据里）。`
-            : `按自报遮挡程度估算，折合南向平均遮挡角约 ${avgAngle.toFixed(0)}°。`;
+            ? `OSM building data estimates the average southern shading angle at ${avgAngle.toFixed(1)}° (estimate; trees are not in the data).`
+            : `Estimated from the self-reported shading level, about ${avgAngle.toFixed(0)}° average southern shading angle.`;
   return [
     {
       key: 'daylight',
-      text: `冬季平均白昼 ${result.avgWinterDaylightHours.toFixed(1)} 小时——由纬度 ${input.lat.toFixed(1)}° 决定，同城换房基本不变。`,
+      text: `Average winter daylight ${result.avgWinterDaylightHours.toFixed(1)} hours — set by latitude ${input.lat.toFixed(1)}°, barely changes if you move within the same city.`,
     },
     {
       key: 'south',
       text:
         result.components.south.value >= 70
-          ? `南向有效日照占 ${result.components.south.value}%，冬季阳光大部分时间能照进南向房间。`
-          : `南向有效日照只占 ${result.components.south.value}%——太阳低的时候，南边遮挡挡住了不少阳光。`,
+          ? `South-facing effective sun is ${result.components.south.value}% — winter sun reaches south-facing rooms most of the time.`
+          : `South-facing effective sun is only ${result.components.south.value}% — when the sun is low, southern shading blocks a good share of it.`,
     },
     { key: 'shading', text: shadingText },
     { key: 'driveway', text: DRIVEWAY_EXPLAIN[input.driveway] },
@@ -361,7 +361,7 @@ export function monthlyCurve(
   lng: number,
   year: number,
 ): MonthlyPoint[] {
-  const labels = ['11月', '12月', '1月', '2月', '3月'];
+  const labels = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar'];
   const months: Array<{ y: number; m: number }> = [
     { y: year - 1, m: 10 },
     { y: year - 1, m: 11 },

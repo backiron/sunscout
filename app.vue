@@ -3,16 +3,17 @@
     <header class="site-header">
       <div class="wrap">
         <h1>☀️ SunScout</h1>
-        <p class="tagline">冬季日照找房评分 —— 冬天买房，先看太阳。</p>
+        <p class="tagline">Winter sun score for home hunting — check the sun before you buy in winter.</p>
       </div>
     </header>
     <main class="wrap">
       <NuxtPage />
     </main>
     <footer class="wrap muted small" style="padding: 1.5rem 0 2rem">
-      SunScout v0.1（骨架版）· 太阳位置为确定性天文计算；遮挡为估算值，以实测为准；
-      车道结冰风险为朝向代理指标。底图 © OpenStreetMap 贡献者。
-      参赛类别 #daily-life-enhancement · AWS Amplify Your Ideas。
+      SunScout v0.1 · Sun positions are exact astronomical
+      calculations; shading is an estimate — measure on site to confirm;
+      driveway ice risk is an orientation proxy. Basemap © OpenStreetMap
+      contributors. Category #daily-life-enhancement · AWS Amplify Your Ideas.
     </footer>
   </div>
 </template>
