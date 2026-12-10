@@ -72,8 +72,7 @@ Requires Node.js 20+ (verified on Node 24).
 
 SunScout uses only public data sources and public methods: NRCan 1 m lidar
 (ground, buildings, trees) + ECCC airport weather records + ERA5-Land
-climate data + OSM. This app is an independent competition entry
-(satisfying the "previously unpublished app" rule).
+climate data + OSM.
 
 | Source | Freely available? | Format / channel | Coverage and limits | Use in SunScout |
 |---|---|---|---|---|
